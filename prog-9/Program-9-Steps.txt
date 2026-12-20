@@ -1,0 +1,44 @@
+PROGRAM 9 — ORGANIZE KUBERNETES PODS USING LABELS AND NAMESPACES
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-9
+
+
+1. Start Minikube and check the node:
+
+     minikube start
+     kubectl get nodes
+
+2. Apply namespaces.yaml before pods.yaml:
+
+     kubectl apply -f namespaces.yaml
+     kubectl apply -f pods.yaml
+
+   Each namespace, dev and prod, has a frontend-pod and backend-pod with
+   app and env labels.
+
+3. Verify the Pods:
+
+     kubectl get pods -n dev
+     kubectl get pods -n prod
+     kubectl get pods
+
+   The first two commands should show frontend-pod and backend-pod.
+   The last command shows the Pods in your current namespace.
+
+4. Filter by label:
+
+     kubectl get pods -n dev -l app=frontend
+     kubectl get pods -n prod -l app=backend
+
+   Expect frontend-pod in dev and backend-pod in prod.
+
+5. Remove the lab's Pods:
+
+     kubectl delete -f pods.yaml
+
+   If you created dev and prod solely for this exercise, remove them too:
+
+     kubectl delete -f namespaces.yaml
