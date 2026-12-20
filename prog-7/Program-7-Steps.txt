@@ -1,0 +1,41 @@
+PROGRAM 7 — DEPLOY A WEB APPLICATION TO KUBERNETES USING MINIKUBE
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-7
+
+
+1. Start Minikube and check the control plane:
+
+     minikube start
+     minikube status
+
+   Host, kubelet and API server should be Running, and kubeconfig Configured.
+   If the Ubuntu lab PC needs the Docker driver, use minikube start --driver=docker.
+
+2. Apply the Nginx Deployment from nginx-deployment.yaml:
+
+     kubectl apply -f nginx-deployment.yaml
+     kubectl get deployments
+     kubectl get pods
+
+   Wait for nginx-deployment to reach READY 2/2 and both pods to be Running.
+
+3. Expose the Deployment as a NodePort Service:
+
+     kubectl expose deployment nginx-deployment --type=NodePort --port=80
+     kubectl get services
+
+4. Open the service with Minikube:
+
+     minikube service nginx-deployment
+
+   Expected browser output: Welcome to nginx!
+   To print the URL in the terminal, use minikube service nginx-deployment --url.
+   If Minikube starts a tunnel, leave that terminal running while you test.
+
+5. Remove the Service and Deployment from this lab:
+
+     kubectl delete service nginx-deployment
+     kubectl delete -f nginx-deployment.yaml
