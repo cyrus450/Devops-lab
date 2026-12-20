@@ -1,0 +1,44 @@
+PROGRAM 5 — RUN JENKINS IN A DOCKER CONTAINER
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-5
+
+
+1. Check Docker and Docker Compose:
+
+     docker --version
+     docker compose version
+
+2. Open Dockerfile and docker-compose.yml. The image starts from
+   jenkins/jenkins:lts, installs Docker tools, and runs Jenkins as jenkins.
+
+3. Build and run Jenkins:
+
+     docker compose -p program-5 build
+     docker compose -p program-5 up -d
+     docker compose -p program-5 ps
+
+4. Open http://localhost:8080/ and get the first-run password in your terminal:
+
+     docker exec jenkins-ci cat /var/jenkins_home/secrets/initialAdminPassword
+
+   Paste it into the Unlock Jenkins screen. Install the suggested plugins
+   and complete the administrator setup.
+
+5. Demonstrate a build in the Jenkins UI. Select New Item, enter program-5-demo,
+   select Freestyle project, and add an Execute shell build step:
+
+     echo "Hello from Jenkins!"
+
+   Save the job, select Build Now, and open the build's Console Output.
+   Expect the message and Finished: SUCCESS.
+
+6. Check the image and clean up:
+
+     docker images program-5-jenkins
+     docker compose -p program-5 down
+     docker image rm program-5-jenkins:latest
+
+   The Compose volume holds your Jenkins settings and job history.
