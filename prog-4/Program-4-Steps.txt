@@ -1,0 +1,58 @@
+PROGRAM 4 — INTEGRATE GIT WITH DOCKER FOR APPLICATION BUILDS
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-4
+
+
+1. Open Dockerfile, index.js and package.json. The Dockerfile uses node:18
+   for the build and node:18-slim at runtime.
+
+2. If you are writing the files from scratch, initialize the package first.
+   Create index.js and then install Express:
+
+     npm init -y
+     npm install express
+
+   The files in this repository already include package.json and its lock file.
+
+3. For the manual's Git exercise, use a standalone copy of the Program 4
+   files and a new empty GitHub repository. Start this exercise at the
+   Devops-lab repository root:
+
+     mkdir -p ~/DevOps/program-4
+     cp prog-4/Dockerfile prog-4/index.js prog-4/package.json prog-4/package-lock.json prog-4/.gitignore prog-4/.dockerignore ~/DevOps/program-4/
+     cd ~/DevOps/program-4
+
+   Initialize Git and commit the files:
+
+     git init -b main
+     git add .
+     git commit -m "Initial commit"
+
+   Set the URL to the new repository you actually created and push:
+
+     git remote add origin https://github.com/YOUR_GITHUB_USERNAME/program-4.git
+     git remote -v
+     git push -u origin main
+
+   If Git prompts for credentials over HTTPS, use the sign-in prompt or a
+   GitHub PAT that can write to the new source repository.
+
+4. Build the image using the source files and run the container:
+
+     docker build -t program-4 .
+     docker run -d --name program4-container -p 3000:3000 program-4
+
+5. Open http://localhost:3000/ or run:
+
+     curl http://localhost:3000/
+
+   Expected output: Hello from Git + Docker Integration!
+
+6. Clean up the lab container and image:
+
+     docker container stop program4-container
+     docker container rm program4-container
+     docker image rm program-4
