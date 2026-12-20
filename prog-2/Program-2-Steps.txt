@@ -1,0 +1,37 @@
+PROGRAM 2 — DEVELOP A MULTI-STAGE DOCKERFILE FOR CONTAINER ORCHESTRATION
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-2
+
+
+1. Open Dockerfile, src/index.js and package.json. The Dockerfile has a
+   Node 20 Alpine build stage and a Node 20 Alpine production stage.
+
+2. If writing the files from scratch and package-lock.json is missing,
+   generate it from package.json:
+
+     npm install
+
+3. Build the image and list it:
+
+     docker build -t program-2 .
+     docker images program-2
+
+4. Run the container and check its port:
+
+     docker run -d --name program2-container -p 3000:3000 program-2
+     docker ps --filter name=program2-container
+
+5. Open http://localhost:3000/ or run:
+
+     curl http://localhost:3000/
+
+   Expected output: Hello from multi-stage Docker!
+
+6. Clean up the lab container and image:
+
+     docker container stop program2-container
+     docker container rm program2-container
+     docker image rm program-2

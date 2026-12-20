@@ -1,0 +1,13 @@
+{
+  "name": "program-2",
+  "version": "1.0.0",
+  "description": "A Node.js app with a multi-stage Dockerfile",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "mkdir -p dist && cp -r src/* dist/"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
