@@ -1,0 +1,26 @@
+PROGRAM 1 — Build a Docker Container from a Custom Dockerfile
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open prog-1 in the VS Code terminal.
+
+  cd prog-1
+  code .
+
+Build the image and start the container from this folder.
+
+  docker build -t program-1 .
+  docker images program-1
+  docker run -d -p 5000:5000 --name flask-container program-1
+  docker ps --filter name=flask-container
+
+Open http://localhost:5000/ in your browser.
+Expected output: Hello, Docker!
+
+After checking the output, clean up the container and image.
+
+  docker container stop flask-container
+  docker container rm flask-container
+  docker image rm program-1
+
+Programs 1 and 3 both use host port 5000. Stop the first container
+before starting the other.
