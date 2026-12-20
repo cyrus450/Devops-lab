@@ -1,0 +1,42 @@
+PROGRAM 8 — CREATE KUBERNETES PODS USING YAML DESCRIPTORS
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-8
+
+
+1. Start Minikube if it is stopped:
+
+     minikube start
+     minikube status
+
+2. Open server.js, nodejs-configmap.yaml and nodejs-pod.yaml. The ConfigMap
+   contains the Node.js source from server.js. The Pod uses node:18 and
+   mounts that source at /usr/src/app/server.js.
+
+3. Apply the ConfigMap first, then the Pod:
+
+     kubectl apply -f nodejs-configmap.yaml
+     kubectl apply -f nodejs-pod.yaml
+
+4. Check the Pod and its logs:
+
+     kubectl get pods
+     kubectl logs program-8
+
+   Wait for program-8 to be 1/1 Running.
+   Expected log: Server running at port 3000
+
+5. Forward local port 8080 to the Pod's port 3000:
+
+     kubectl port-forward pod/program-8 8080:3000
+
+   Leave that terminal running and open http://localhost:8080/ in a browser.
+   If 8080 is already in use, forward 8081:3000 and open port 8081 instead.
+   Expected output: Hello from Node.js running inside Kubernetes!
+
+6. Press Ctrl+C to stop port-forwarding, then remove the lab resources:
+
+     kubectl delete -f nodejs-pod.yaml
+     kubectl delete -f nodejs-configmap.yaml
