@@ -1,0 +1,25 @@
+PROGRAM 3 — Code a Dockerized Python Flask or Node.js Application
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open prog-3 in the VS Code terminal.
+
+  cd prog-3
+  code .
+
+Build the image and start the container from this folder.
+
+  docker build -t program-3 .
+  docker images program-3
+  docker run -p 5000:5000 --name program-3-flask program-3
+
+Open http://localhost:5000/ in your browser.
+Expected output: Hello from Simple Flask Docker!
+
+After checking the output, open a second VS Code terminal for cleanup.
+
+  docker container stop program-3-flask
+  docker container rm program-3-flask
+  docker image rm program-3
+
+Programs 1 and 3 both use host port 5000. Stop the first container
+before starting the other.
