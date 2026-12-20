@@ -1,0 +1,46 @@
+PROGRAM 10 — DEMONSTRATE KUBERNETES DASHBOARD AND CLI FOR CLUSTER MONITORING
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+From the Devops-lab repository root, open a VS Code terminal and run:
+
+  cd prog-10
+
+
+1. Start Minikube with the CPU and memory settings from the manual:
+
+     minikube start --cpus=2 --memory=4096
+
+2. Open the Dashboard in one terminal and leave that command running:
+
+     minikube dashboard
+
+3. In another terminal in prog-10, apply the Deployment and Service.
+   If Program 7 is still running in the same namespace, perform its cleanup
+   first because both exercises use the nginx-deployment name.
+
+     kubectl apply -f deployment.yaml
+     kubectl apply -f service.yaml
+
+4. Monitor the cluster with kubectl:
+
+     kubectl get deployments
+     kubectl get pods
+     kubectl get nodes
+     kubectl get svc
+     kubectl logs deployment/nginx-deployment
+     kubectl describe pods -l app=nginx
+
+   Expect nginx-deployment to show READY 2/2, two nginx Pods to be Running,
+   and nginx-service to be a NodePort Service. The host port can vary.
+
+5. Open the application:
+
+     minikube service nginx-service
+
+   Expected browser output: Welcome to nginx!
+   Compare the Pods, Deployment and Service with what the Dashboard shows.
+
+6. Remove the lab's Service and Deployment:
+
+     kubectl delete -f service.yaml
+     kubectl delete -f deployment.yaml
