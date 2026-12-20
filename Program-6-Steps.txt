@@ -1,0 +1,124 @@
+PROGRAM 6 — DEPLOY AN AUTOMATED BUILD PIPELINE USING DOCKER HUB
+RVCE MCA DevOps Automation Lab (MCA262IA)
+
+OPTIONAL — UBUNTU LAB PC
+Open the VS Code terminal in your Program 6 folder. If you want to check
+whether the Docker Engine is running, use:
+
+  docker info
+
+If Docker reports that its daemon is unavailable and you have permission to
+start the lab PC's Docker service, run:
+
+  sudo systemctl start docker
+
+The build, tag, push and Git commands below are the same on macOS and Ubuntu.
+On macOS, start Docker Desktop before building.
+
+If you are reusing these files on the lab PC, clone the repository:
+
+  git clone https://github.com/cyrus450/Devops-lab.git
+  cd Devops-lab
+  code .
+
+If you are starting from scratch for the lab, create a local project folder:
+
+  mkdir -p ~/DevOps/program-6
+  cd ~/DevOps/program-6
+  code .
+
+If the code command is unavailable, open the folder using VS Code's File menu.
+
+STEP 1 — CREATE THE GITHUB PERSONAL ACCESS TOKEN (PAT)
+
+Create an empty GitHub source repository if you are doing a fresh run.
+This guide uses cyrus450/Devops-lab for the source code. For another fresh run,
+replace that URL with your new empty repository URL.
+
+Use the Docker Hub repository mukund143/program-6-practice and a Docker Hub PAT
+with Read & Write permission. For GHCR, create a GitHub classic PAT with the
+write:packages scope. GitHub requires the classic token for this terminal login.
+Enter tokens only when prompted or use a shell variable. Keep them out of files.
+
+  GitHub > Settings > Developer settings > Personal access tokens > Tokens (classic)
+
+STEP 2 — CREATE THE DOCKERFILE AND BUILD THE IMAGE
+
+Use Dockerfile, package.json, package-lock.json and index.js from this repository.
+For a from-scratch run, create the same files in your project folder. If
+package-lock.json is already present, go directly to docker build. If it is
+missing and Node.js/npm is installed, generate it once with:
+
+  npm install --package-lock-only
+
+Build from the folder containing the Dockerfile:
+
+  docker build -t program-6 .
+
+STEP 3 — TAG THE IMAGE FOR DOCKER HUB
+
+  docker tag program-6 mukund143/program-6-practice:latest
+
+STEP 4 — PUSH THE IMAGE TO DOCKER HUB
+
+  docker login -u mukund143
+
+Enter the Docker Hub PAT at the password prompt. After Login Succeeded, run:
+
+  docker push mukund143/program-6-practice:latest
+
+STEP 5 — TAG THE IMAGE FOR GITHUB CONTAINER REGISTRY (GHCR)
+
+  docker tag program-6 ghcr.io/cyrus450/program-6:latest
+
+STEP 6 — PUSH THE IMAGE TO GHCR
+
+If your GitHub classic PAT is already stored in the GITHUB_PAT shell variable,
+use the manual's command:
+
+  echo "$GITHUB_PAT" | docker login ghcr.io -u cyrus450 --password-stdin
+
+Otherwise, run the following and enter your GitHub classic PAT at the password
+prompt:
+
+  docker login ghcr.io -u cyrus450
+
+After Login Succeeded, run:
+
+  docker push ghcr.io/cyrus450/program-6:latest
+
+STEP 7 — CONNECT THE LOCAL PROJECT TO GITHUB
+
+For a fresh local folder and an empty GitHub repository, initialize Git and set
+the source repository URL:
+
+  git init -b main
+  git remote add origin https://github.com/cyrus450/Devops-lab.git
+  git remote -v
+
+A clone already has origin. If origin exists and points to the wrong repository,
+correct it and check the URL:
+
+  git remote set-url origin https://github.com/cyrus450/Devops-lab.git
+  git remote -v
+
+STEP 8 — PUSH THE SOURCE CODE TO GITHUB
+
+For a new local project, stage and commit the files, then push to main:
+
+  git add .
+  git commit -m "Initial commit"
+  git push -u origin main
+
+If you cloned this repository and made no changes, the source files are already
+on GitHub. Continue to Step 9.
+
+STEP 9 — VERIFY THE UPLOADS
+
+  GitHub source repo: https://github.com/cyrus450/Devops-lab
+  Docker Hub Tags: https://hub.docker.com/r/mukund143/program-6-practice/tags
+  GitHub profile Packages: https://github.com/cyrus450?tab=packages
+
+Check the source files on main, the latest tag in Docker Hub for
+mukund143/program-6-practice:latest, and the latest tag on the program-6 package
+for ghcr.io/cyrus450/program-6:latest.
